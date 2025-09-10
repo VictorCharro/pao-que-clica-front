@@ -1,0 +1,210 @@
+/* 1. VARIÁVEIS E ESTILOS GLOBAIS */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+
+:root {
+  --cor-fundo-pagina: #fdfaf3;
+  --cor-fundo-jogo: #fff;
+  --cor-fundo-loja: #f8f4e9;
+  --cor-texto-principal: #6f4e37;
+  --cor-texto-secundario: #a37b4b;
+  --cor-destaque: #d4a373;
+  --cor-borda: #e0c8a0;
+  --cor-perigo: #e74c3c;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.07);
+  --fonte-principal: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo-pagina);
+  color: var(--cor-texto-principal);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Telas de Loading e Erro */
+.loading-screen, .error-screen {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+.error-screen {
+  color: #c0392b;
+  background-color: #ffebee;
+  padding: 20px 30px;
+  border-radius: 12px;
+}
+
+
+/* 2. LAYOUT PRINCIPAL DE DUAS COLUNAS */
+.game-layout {
+  display: flex;
+  width: 900px;
+  height: 600px;
+  background-color: var(--cor-fundo-jogo);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+/* 3. PAINEL DA ESQUERDA (JOGO) */
+.game-panel {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  background: radial-gradient(circle, #fff, #fdfaf3);
+}
+
+.score-display {
+  text-align: center;
+}
+.score-number {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.score-label {
+  font-size: 1.2rem;
+  color: var(--cor-texto-secundario);
+}
+
+.bread-container .bread-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease-out;
+}
+.bread-container .bread-button:active {
+  transform: scale(0.95);
+}
+.bread-container img {
+  width: 250px;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+}
+
+.cps-display {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cor-destaque);
+  background-color: #fff8eb;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+
+/* 4. PAINEL DA DIREITA (LOJA) */
+.store-panel {
+  flex: 1;
+  background-color: var(--cor-fundo-loja);
+  border-left: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+}
+
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.store-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+/* --- MUDANÇA AQUI --- */
+.reset-button {
+  background: none;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-secundario);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--fonte-principal);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease-in-out;
+}
+.reset-button:hover {
+  background-color: var(--cor-perigo);
+  border-color: var(--cor-perigo);
+  color: #fff;
+}
+/* --- FIM DA MUDANÇA --- */
+
+.upgrade-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.upgrade-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: background-color 0.2s;
+}
+.upgrade-item:hover {
+  background-color: #f4efe2;
+}
+
+.upgrade-icon {
+  font-size: 2rem;
+  color: var(--cor-texto-secundario);
+  margin-right: 15px;
+  width: 40px;
+  text-align: center;
+}
+.upgrade-details {
+  flex-grow: 1;
+}
+.upgrade-details h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.upgrade-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cor-texto-secundario);
+}
+
+.buy-button {
+  background-color: #fff;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-principal);
+  font-family: var(--fonte-principal);
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.buy-button:hover:not(:disabled) {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: #fff;
+}
+.buy-button:disabled {
+  background-color: #eee;
+  border-color: #ddd;
+  color: #aaa;
+  cursor: not-allowed;
+}
+.buy-button .cost {
+  font-weight: 700;
+  margin-left: 5px;
+}
+
