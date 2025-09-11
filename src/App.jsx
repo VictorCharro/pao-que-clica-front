@@ -138,7 +138,7 @@ function App() {
             </div>
             <div className="upgrade-details">
               <h3>Padeiro Ajudante</h3>
-              <p>+{gameState.paoPorSegundo + 1} pão/seg.</p>
+              <p>+1 pão/seg.</p>
             </div>
             <button
               className="buy-button"
