@@ -5,7 +5,11 @@ import './App.css';
 
 // 2. CONFIGURAÇÃO DA API
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/pao',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080',
+  timeout: 10000, // 10 segundos de timeout
+  headers: {
+    'Content-Type': 'application/json',
+  }
 });
 
 // 3. O COMPONENTE PRINCIPAL
@@ -18,12 +22,13 @@ function App() {
   // 5. FUNÇÕES DE LÓGICA
   const fetchGameState = async () => {
     try {
-      const response = await apiClient.get('/estado');
+      const response = await apiClient.get('/pao/estado');
       setGameState(response.data);
       setError(null); 
     } catch (err) {
       setError('Falha ao sincronizar com o servidor.');
       console.error("Erro de sincronização:", err);
+      console.error("URL tentativa:", apiClient.defaults.baseURL + '/pao/estado');
     }
   };
 
@@ -31,19 +36,27 @@ function App() {
     try {
       const response = await actionApiCall();
       setGameState(response.data);
+      setError(null); // Limpa erros anteriores em caso de sucesso
+      console.log('🎯 Ação executada com sucesso:', response.data);
     } catch (err) {
-      setError('Ocorreu um erro na sua ação.');
-      console.error("Erro de ação:", err);
+      const errorMsg = err.response?.data?.message || err.message || 'Ocorreu um erro na sua ação.';
+      setError(errorMsg);
+      console.error("❌ Erro de ação:", err);
+      
+      // Se o erro for de saldo insuficiente ou similar, não é crítico
+      if (err.response?.status === 400) {
+        setTimeout(() => setError(null), 3000); // Remove erro após 3 segundos
+      }
     }
   };
 
   // 6. MANIPULADORES DE EVENTOS
-  const handleBreadClick = () => handleAction(() => apiClient.post('/clique'));
-  const handleUpgrade1 = () => handleAction(() => apiClient.post('/upgrade1'));
-  const handleAutoClickerUpgrade = () => handleAction(() => apiClient.post('/cliqueAutomatico'));
+  const handleBreadClick = () => handleAction(() => apiClient.post('/pao/clique'));
+  const handleUpgrade1 = () => handleAction(() => apiClient.post('/pao/upgrade1'));
+  const handleAutoClickerUpgrade = () => handleAction(() => apiClient.post('/pao/cliqueAutomatico'));
   const handleReset = async () => {
       if (window.confirm('Tem certeza que deseja reiniciar seu progresso?')) {
-        await handleAction(() => apiClient.post('/reset'));
+        await handleAction(() => apiClient.post('/pao/reset'));
       }
   };
 
@@ -68,7 +81,15 @@ function App() {
 
   // 8. RENDERIZAÇÃO CONDICIONAL
   if (loading) return <div className="loading-screen">Carregando Padaria...</div>;
-  if (error) return <div className="error-screen">{error}</div>;
+  if (error) return (
+    <div className="error-screen">
+      {error}
+      <br />
+      <small>API URL: {import.meta.env.VITE_API_URL || 'http://localhost:8080'}</small>
+      <br />
+      <button onClick={() => window.location.reload()}>Tentar Novamente</button>
+    </div>
+  );
   if (!gameState) return <div className="loading-screen">Nenhum dado do jogo encontrado.</div>;
 
   // 9. CÁLCULOS PARA RENDERIZAÇÃO
@@ -148,4 +169,3 @@ function App() {
 }
 
 export default App;
-
