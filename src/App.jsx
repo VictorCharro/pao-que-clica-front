@@ -3,11 +3,11 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import './App.css';
 
-// --- NOVIDADE: LÓGICA PARA GERENCIAR O "CRACHÁ" (USER ID) ---
+// --- LÓGICA PARA GERENCIAR O "CRACHÁ" (USER ID) ---
 const getUserId = () => {
   let userId = localStorage.getItem('paoQueClicaUserId');
   if (!userId) {
-    userId = crypto.randomUUID(); // Gera um ID único e aleatório
+    userId = crypto.randomUUID();
     localStorage.setItem('paoQueClicaUserId', userId);
   }
   return userId;
@@ -15,8 +15,10 @@ const getUserId = () => {
 const userId = getUserId();
 
 // 2. CONFIGURAÇÃO DA API
+// --- MUDANÇA PRINCIPAL AQUI ---
+// Apontamos o frontend diretamente para o seu backend no Render.
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/pao',
+  baseURL: 'https://pao-que-clica-back.onrender.com/pao',
 });
 
 // Adiciona o "crachá" em TODAS as requisições automaticamente
@@ -27,13 +29,12 @@ apiClient.interceptors.request.use(config => {
   return Promise.reject(error);
 });
 
-// 3. O COMPONENTE PRINCIPAL (agora é muito mais simples)
+// 3. O COMPONENTE PRINCIPAL
 function App() {
   const [gameState, setGameState] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // O frontend volta a ser "burro", apenas pede e exibe dados.
   const fetchGameState = async () => {
     try {
       const response = await apiClient.get('/estado');
@@ -53,7 +54,6 @@ function App() {
     }
   };
 
-  // Funções de clique apenas chamam a API
   const handleBreadClick = () => handleAction(() => apiClient.post('/clique'));
   const handleUpgrade1 = () => handleAction(() => apiClient.post('/upgrade1'));
   const handleAutoClickerUpgrade = () => handleAction(() => apiClient.post('/cliqueAutomatico'));
@@ -63,7 +63,6 @@ function App() {
       }
   };
 
-  // Efeitos (Lifecycle)
   useEffect(() => {
     const connect = async () => {
         setLoading(true);
@@ -83,7 +82,6 @@ function App() {
   }, [gameState]);
 
 
-  // RENDERIZAÇÃO
   if (loading) return <div className="loading-screen">Carregando Padaria...</div>;
   if (error) return <div className="error-screen">{error}</div>;
   if (!gameState) return <div className="loading-screen">Nenhum dado do jogo encontrado.</div>;
@@ -93,7 +91,6 @@ function App() {
 
   return (
     <div className="game-layout">
-      {/* PAINEL ESQUERDO - JOGO */}
       <main className="game-panel">
         <div className="score-display">
           <span className="score-number">{gameState.saldo}</span>
@@ -111,7 +108,6 @@ function App() {
         </div>
       </main>
 
-      {/* PAINEL DIREITO - LOJA */}
       <aside className="store-panel">
         <header className="store-header">
           <h1>Loja</h1>
@@ -120,7 +116,6 @@ function App() {
           </button>
         </header>
         <ul className="upgrade-list">
-          {/* Upgrade 1: Melhorar Fermento */}
           <li className="upgrade-item">
             <div className="upgrade-icon">
               <i className="fa-solid fa-yeast"></i>
@@ -137,8 +132,6 @@ function App() {
               Comprar <span className="cost">{custoDinamicoUpgrade1}</span>
             </button>
           </li>
-
-          {/* Upgrade do Padeiro Ajudante */}
           <li className="upgrade-item">
             <div className="upgrade-icon">
               <i className="fa-solid fa-hat-chef"></i>
