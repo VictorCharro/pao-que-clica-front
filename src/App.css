@@ -10,7 +10,6 @@
   --cor-texto-secundario: #a37b4b;
   --cor-destaque: #d4a373;
   --cor-borda: #e0c8a0;
-  --cor-perigo: #e74c3c;
   --sombra: 0 10px 30px rgba(0, 0, 0, 0.07);
   --fonte-principal: 'Poppins', sans-serif;
 }
@@ -26,7 +25,7 @@ body {
   min-height: 100vh;
 }
 
-/* Telas de Loading e Erro */
+/* Telas de Loading e Erro (Não são mais usadas, mas podem ser úteis) */
 .loading-screen, .error-screen {
   font-size: 1.5rem;
   font-weight: 600;
@@ -121,31 +120,29 @@ body {
   font-size: 1.8rem;
 }
 
-/* --- MUDANÇA AQUI --- */
 .reset-button {
-  background: none;
+  background-color: #fff;
   border: 1px solid var(--cor-borda);
   color: var(--cor-texto-secundario);
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
   font-family: var(--fonte-principal);
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.2s ease-in-out;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
 }
+
 .reset-button:hover {
-  background-color: var(--cor-perigo);
-  border-color: var(--cor-perigo);
+  background-color: #e74c3c;
+  border-color: #c0392b;
   color: #fff;
 }
-/* --- FIM DA MUDANÇA --- */
 
 .upgrade-list {
   list-style: none;
   margin: 0;
   padding: 10px;
-  overflow-y: auto;
+  overflow-y: auto; /* Adiciona scroll se a lista ficar grande */
   flex-grow: 1;
 }
 
