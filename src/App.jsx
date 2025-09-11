@@ -94,7 +94,7 @@ function App() {
       <main className="game-panel">
         <div className="score-display">
           <span className="score-number">{gameState.saldo}</span>
-          <span className="score-label">pães assados</span>
+          <span className="score-label"> pães assados</span>
         </div>
         <div className="bread-container">
           <button onClick={handleBreadClick} className="bread-button">
@@ -138,7 +138,7 @@ function App() {
             </div>
             <div className="upgrade-details">
               <h3>Padeiro Ajudante</h3>
-              <p>+{gameState.paoPorSegundo + 1} pães/seg.</p>
+              <p>+{gameState.paoPorSegundo + 1} pão/seg.</p>
             </div>
             <button
               className="buy-button"
