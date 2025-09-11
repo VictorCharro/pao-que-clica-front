@@ -18,7 +18,7 @@ const userId = getUserId();
 // --- MUDANÇA PRINCIPAL AQUI ---
 // Apontamos o frontend diretamente para o seu backend no Render.
 const apiClient = axios.create({
-  baseURL: 'https://pao-que-clica-back.onrender.com/pao',
+  baseURL: 'http://localhost:8080/pao',
 });
 
 // Adiciona o "crachá" em TODAS as requisições automaticamente
@@ -57,6 +57,7 @@ function App() {
   const handleBreadClick = () => handleAction(() => apiClient.post('/clique'));
   const handleUpgrade1 = () => handleAction(() => apiClient.post('/upgrade1'));
   const handleAutoClickerUpgrade = () => handleAction(() => apiClient.post('/cliqueAutomatico'));
+  const handleFornoUpgrade = () => handleAction(() => apiClient.post('/comprarForno'));
   const handleReset = async () => {
       if (window.confirm('Tem certeza?')) {
         await handleAction(() => apiClient.post('/reset'));
@@ -88,6 +89,7 @@ function App() {
 
   const custoDinamicoUpgrade1 = gameState.multiplicador * 50;
   const custoPadeiroAtual = gameState.custoPadeiro || 250;
+  const custoForno = gameState.custoForno || 1000;
 
   return (
     <div className="game-layout">
@@ -138,7 +140,7 @@ function App() {
             </div>
             <div className="upgrade-details">
               <h3>Padeiro Ajudante</h3>
-              <p>+1 pão/seg.</p>
+              <p>+1 pão por segundo</p>
             </div>
             <button
               className="buy-button"
@@ -146,6 +148,22 @@ function App() {
               disabled={gameState.saldo < custoPadeiroAtual}
             >
               Contratar <span className="cost">{custoPadeiroAtual}</span>
+            </button>
+          </li>
+          <li className="upgrade-item">
+            <div className="upgrade-icon">
+              <i className="fa-solid fa-hat-chef"></i>
+            </div>
+            <div className="upgrade-details">
+              <h3>Forno</h3>
+              <p>+5 pães por segundo</p>
+            </div>
+            <button
+              className="buy-button"
+              onClick={handleFornoUpgrade}
+              disabled={gameState.saldo < custoForno}
+            >
+              Comprar <span className="cost">{custoForno}</span>
             </button>
           </li>
         </ul>
