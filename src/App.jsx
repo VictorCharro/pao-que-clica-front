@@ -18,7 +18,7 @@ const userId = getUserId();
 // --- MUDANÇA PRINCIPAL AQUI ---
 // Apontamos o frontend diretamente para o seu backend no Render.
 const apiClient = axios.create({
-  baseURL: 'http://localhost:8080/pao',
+  baseURL: 'https://pao-que-clica-back.onrender.com/pao',
 });
 
 // Adiciona o "crachá" em TODAS as requisições automaticamente
