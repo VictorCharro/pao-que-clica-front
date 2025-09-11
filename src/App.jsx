@@ -122,7 +122,7 @@ function App() {
             </div>
             <div className="upgrade-details">
               <h3>Melhorar Fermento</h3>
-              <p>Aumenta o clique em +1. Próximo: {gameState.multiplicador + 1}</p>
+              <p>Aumenta o clique em +1</p>
             </div>
             <button
               className="buy-button"
@@ -138,7 +138,7 @@ function App() {
             </div>
             <div className="upgrade-details">
               <h3>Padeiro Ajudante</h3>
-              <p>Aumenta a produção passiva em +{gameState.multiplicador} pães/seg.</p>
+              <p>+{gameState.paoPorSegundo + 1} pães/seg.</p>
             </div>
             <button
               className="buy-button"
